@@ -59,8 +59,8 @@ export const PORTFOLIO_WORKS = [
     image: "https://i.imgur.com/KzWXQEd.png",
     board: "https://i.imgur.com/EJadnZ0.jpeg",
     board2: "https://i.imgur.com/DckW3Y4.jpeg",
-    youtube: "https://youtu.be/1AckaPuTifI",
-    youtube1: "https://youtu.be/FwLHAl5KKCM",
+    youtube: "https://youtu.be/4bl8BGqrRdA",
+    youtube1: "https://youtu.be/FElcNld1qYo",
     link: "/work/vosdecidis",
     slug: "vosdecidis",
   },{
