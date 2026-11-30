@@ -73,7 +73,7 @@ export const PORTFOLIO_WORKS = [
     image: "https://i.imgur.com/84LZLnm.gif",
     board: null,
     board2: null,
-    youtube: "https://youtu.be/5zqbtxAqKyU",
+    youtube: "https://youtu.be/0lHy31bud8A",
     link: "/work/hablaConLaBocaLlena",
     slug: "hablaConLaBocaLlena",
   },
