@@ -14,7 +14,7 @@ export const PORTFOLIO_WORKS = [
     board2: "https://i.imgur.com/bRVoaRT.png",
     board3: "https://i.imgur.com/9FoOcH6.jpeg",
     board4: "https://i.imgur.com/gguj6E8.png",
-    youtube: "https://youtu.be/7UnsXOe6r2k",
+    youtube: "https://youtu.be/DxwtOPSJf1s?si=3sinFroob0SWlybT",
     link: "/work/enAlgunLugarDeIberoamerica",
     slug: "enAlgunLugarDeIberoamerica",
   },     {
