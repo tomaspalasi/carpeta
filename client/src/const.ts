@@ -43,7 +43,7 @@ export const PORTFOLIO_WORKS = [
     board: "https://i.imgur.com/fZek7bY.jpeg",
     board2: "https://i.imgur.com/Z8fWKd5.jpeg",
     board3: "https://i.imgur.com/gG3gBng.jpeg",
-    youtube: "https://youtu.be/kWGKKHweq_U",
+    youtube: "https://youtu.be/vq0SASUCAks",
     link: "/work/theunexpectedexpert",
     slug: "theunexpectedexpert",
   },
