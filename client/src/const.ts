@@ -74,7 +74,7 @@ export const PORTFOLIO_WORKS = [
     board: null,
     board2: null,
     youtube: "https://youtu.be/8fhWikJjE_Y",
-    link: "/work/hablaconlabocallena",
+    link: "/work/hablaConLaBocaLlena",
     slug: "hablaConLaBocaLlena",
   },
    {
