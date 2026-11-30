@@ -83,7 +83,7 @@ export const PORTFOLIO_WORKS = [
     title: "HALLOWEEN",
     year: 2026,
     category: "Film / Creatividad",
-    description: "Desarrollamos un film para Red Bull con motivo de Halloween, utilizando el concepto **“Cuidado con los monstruos”** como punto de partida. La propuesta consiste en un cortometraje que combina elementos del terror con situaciones humorísticas, jugando con el suspenso, la sorpresa y una clara alusión a su principal competidor, Monster Energy. Buscamos aprovechar el contexto de Halloween para transformar el miedo a los monstruos en una provocación publicitaria.",
+    description: "Desarrollamos un film para Red Bull con motivo de Halloween, utilizando el concepto “Cuidado con los monstruos” como punto de partida. La propuesta consiste en un cortometraje que combina elementos del terror con situaciones humorísticas, jugando con el suspenso, la sorpresa y una clara alusión a su principal competidor, Monster Energy. Buscamos aprovechar el contexto de Halloween para transformar el miedo a los monstruos en una provocación publicitaria.",
     image: "https://i.imgur.com/F8GwJO3.gif",
     board: null,
     board2: null,
