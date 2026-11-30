@@ -63,7 +63,7 @@ function Works({ section = "work" }: { section?: WorkSection }) {
           >
             <div className="poster-pin" aria-hidden="true" />
             <div className="poster-topline">
-              <span>IDEA Nº {String(work.id).padStart(2, "0")}</span>
+              {/*<span>IDEA Nº {String(work.id).padStart(2, "0")}</span>*/}
               <span>{work.year}</span>
             </div>
             <div className="poster-image">
