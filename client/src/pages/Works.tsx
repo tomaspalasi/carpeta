@@ -1,3 +1,4 @@
+import { coverUrl } from "@/lib/workMedia";
 import { useState, type CSSProperties } from "react";
 import { Link } from "wouter";
 import {
@@ -74,7 +75,7 @@ function Works({ section = "work" }: { section?: WorkSection }) {
                 </div>
               ) : (
                 <img
-                  src={work.image}
+                  src={coverUrl(work.image)}
                   alt={work.title}
                   loading={index < 2 ? "eager" : "lazy"}
                   onError={() =>

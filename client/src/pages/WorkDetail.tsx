@@ -1,3 +1,4 @@
+import { coverUrl, getYoutubeId } from "@/lib/workMedia";
 import {
   WORK_SECTIONS,
   getWorkSection,
@@ -55,15 +56,11 @@ export default function WorkDetail() {
     sectionWorks[
       (currentIndex - 1 + sectionWorks.length) % sectionWorks.length
     ];
-  const getYoutubeEmbedUrl = (url: string) => {
-    if (!url) return "";
-
-    const regExp = /(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&]+)/;
-
-    const match = url.match(regExp);
-
-    return match ? `https://www.youtube.com/embed/${match[1]}` : "";
-  };
+  const videos = Array.from(new Set(Object.entries(work)
+    .filter(([key]) => /^youtube\d*$/.test(key))
+    .sort(([a], [b]) => Number(a.slice(7)) - Number(b.slice(7)))
+    .map(([, value]) => getYoutubeId(value))
+    .filter(Boolean)));
 
   return (
     <div className="portfolio detail-workTitles">
@@ -114,22 +111,23 @@ export default function WorkDetail() {
                 .map(([, value]) => value as string)}
             />
 
-            {work.youtube && (
-              <div className="w-full rounded-lg overflow-hidden bg-black">
+            {videos.map((id, index) => (
+              <div key={id} className="w-full rounded-lg overflow-hidden bg-black">
                 <div
                   className="relative w-full"
                   style={{ paddingTop: "56.25%" }}
                 >
                   <iframe
                     className="absolute top-0 left-0 w-full h-full"
-                    src={getYoutubeEmbedUrl(work.youtube)}
-                    title={work.title}
+                    src={`https://www.youtube.com/embed/${id}`}
+                    loading="lazy"
+                    title={`${work.fulltitle} — Video ${index + 1}`}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowFullScreen
                   />
                 </div>
               </div>
-            )}
+            ))}
 
             {/* Description */}
             <div className="max-w-full">
@@ -137,7 +135,9 @@ export default function WorkDetail() {
               <p className="text-lg text-gray-700 leading-relaxed mb-8">
                 {work.description}
               </p>
-              <p className="text-gray-600">{work.subDescription}</p>
+              {"subDescription" in work && typeof work.subDescription === "string" && (
+                <p className="text-gray-600">{work.subDescription}</p>
+              )}
             </div>
           </div>
         </section>
@@ -152,7 +152,7 @@ export default function WorkDetail() {
                 <div className="space-y-4">
                   <div className="relative overflow-hidden rounded-lg aspect-[3/2] bg-gray-100">
                     <img
-                      src={prevWork.image}
+                      src={coverUrl(prevWork.image)}
                       alt={prevWork.fulltitle}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
@@ -171,7 +171,7 @@ export default function WorkDetail() {
                 <div className="space-y-4">
                   <div className="relative overflow-hidden rounded-lg aspect-[3/2] bg-gray-100">
                     <img
-                      src={nextWork.image}
+                      src={coverUrl(nextWork.image)}
                       alt={nextWork.fulltitle}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
