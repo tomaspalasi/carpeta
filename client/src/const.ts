@@ -96,6 +96,21 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     youtube: "https://youtu.be/0lHy31bud8A",
     link: "/work/hablaConLaBocaLlena",
     slug: "hablaConLaBocaLlena",
+     how: {
+      slides: [
+    "https://i.imgur.com/XxI3Ll0.png",
+    "https://i.imgur.com/arsX0KC.png",
+    "https://i.imgur.com/egoLNoN.png",
+    "https://i.imgur.com/XyOjt9r.png",
+    "https://i.imgur.com/1sJKSKl.png",
+    "https://i.imgur.com/Tgr4DKy.png",
+    "https://i.imgur.com/tfTycxp.png",
+    "https://i.imgur.com/zEgCjfC.png",
+    "https://i.imgur.com/lrl72vO.png",
+    "https://i.imgur.com/K06PHq3.png",
+    "https://i.imgur.com/gCSZ3p7.png",
+  ],
+},
   },
    {
     id: 6,
