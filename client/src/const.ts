@@ -1,5 +1,25 @@
-// Portfolio data structure
-export const PORTFOLIO_WORKS = [
+type PortfolioWork = {
+  id: number;
+  fulltitle: string;
+  title: string;
+  subtitle?: string;
+  finaltitle?: string;
+  year: number;
+  category: string;
+  description: string;
+  subDescription?: string;
+  image: string;
+  link: string;
+  slug: string;
+  how?: { slides: string[] };
+  board?: string | null;
+  [key: `board${number}`]: string | null | undefined;
+  youtube?: string | null;
+  [key: `youtube${number}`]: string | null | undefined;
+};
+
+// Optional, in display order: how: { slides: ["images/proceso/01.webp", "images/proceso/02.webp"] },
+export const PORTFOLIO_WORKS: PortfolioWork[] = [
         {
     id: 1,
     fulltitle: "EN ALGÚN LUGAR DE IBEROAMÉRICA",

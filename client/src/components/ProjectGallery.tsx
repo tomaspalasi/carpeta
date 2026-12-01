@@ -6,9 +6,11 @@ import "./project-gallery.css";
 export default function ProjectGallery({
   images,
   title,
+  inDialog = false,
 }: {
   images: string[];
   title: string;
+  inDialog?: boolean;
 }) {
   const [index, setIndex] = useState(0);
   const [zoomed, setZoomed] = useState(false);
@@ -18,7 +20,7 @@ export default function ProjectGallery({
   const move = (direction: number) =>
     setIndex(current => (current + direction + images.length) % images.length);
   useEffect(() => {
-    if (!multiple || zoomed) return;
+    if (!multiple || zoomed || inDialog) return;
 
     const onArrow = (event: KeyboardEvent) => {
       if (
@@ -26,7 +28,7 @@ export default function ProjectGallery({
         event.metaKey || event.shiftKey ||
         (event.key !== "ArrowLeft" && event.key !== "ArrowRight") ||
         (event.target instanceof Element &&
-          event.target.closest("input, textarea, select, [contenteditable], [role='slider'], video, dialog[open]"))
+          event.target.closest("input, textarea, select, [contenteditable], [role='slider'], video, dialog[open], [role='dialog']"))
       ) return;
 
       const bounds = gallery.current?.getBoundingClientRect();
@@ -39,7 +41,7 @@ export default function ProjectGallery({
 
     window.addEventListener("keydown", onArrow);
     return () => window.removeEventListener("keydown", onArrow);
-  }, [images.length, multiple, zoomed]);
+  }, [images.length, multiple, zoomed, inDialog]);
 
   if (!images.length) return null;
 
@@ -49,6 +51,12 @@ export default function ProjectGallery({
       aria-label={`Imágenes de ${title}`}
       aria-roledescription={multiple ? "carrusel" : undefined}
       ref={gallery}
+      onKeyDown={inDialog && multiple ? event => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        move(event.key === "ArrowRight" ? 1 : -1);
+      } : undefined}
     >
       <div
         className="project-gallery-stage"
@@ -75,20 +83,28 @@ export default function ProjectGallery({
             move(dx < 0 ? 1 : -1);
         }}
       >
-        <Zoom
-          key={images[index]}
-          isZoomed={zoomed}
-          onZoomChange={setZoomed}
-          zoomMargin={16}
-          a11yNameButtonZoom="Ampliar imagen"
-          a11yNameButtonUnzoom="Cerrar imagen ampliada"
-        >
+        {inDialog ? (
           <img
             src={images[index]}
             alt={`${title} — imagen ${index + 1} de ${images.length}`}
-            className="project-gallery-image"
+            className="project-gallery-image !h-auto !max-h-[64dvh] !cursor-default"
           />
-        </Zoom>
+        ) : (
+          <Zoom
+            key={images[index]}
+            isZoomed={zoomed}
+            onZoomChange={setZoomed}
+            zoomMargin={16}
+            a11yNameButtonZoom="Ampliar imagen"
+            a11yNameButtonUnzoom="Cerrar imagen ampliada"
+          >
+            <img
+              src={images[index]}
+              alt={`${title} — imagen ${index + 1} de ${images.length}`}
+              className="project-gallery-image"
+            />
+          </Zoom>
+        )}
       </div>
       {multiple && (
         <div className="project-gallery-controls">
