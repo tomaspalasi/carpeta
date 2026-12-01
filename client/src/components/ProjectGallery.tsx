@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Controlled as Zoom } from "react-medium-image-zoom";
 import "react-medium-image-zoom/dist/styles.css";
 import "./project-gallery.css";
@@ -12,10 +12,35 @@ export default function ProjectGallery({
 }) {
   const [index, setIndex] = useState(0);
   const [zoomed, setZoomed] = useState(false);
+  const gallery = useRef<HTMLElement>(null);
   const start = useRef<{ x: number; y: number } | null>(null);
   const multiple = images.length > 1;
   const move = (direction: number) =>
     setIndex(current => (current + direction + images.length) % images.length);
+  useEffect(() => {
+    if (!multiple || zoomed) return;
+
+    const onArrow = (event: KeyboardEvent) => {
+      if (
+        event.defaultPrevented || event.altKey || event.ctrlKey ||
+        event.metaKey || event.shiftKey ||
+        (event.key !== "ArrowLeft" && event.key !== "ArrowRight") ||
+        (event.target instanceof Element &&
+          event.target.closest("input, textarea, select, [contenteditable], [role='slider'], video, dialog[open]"))
+      ) return;
+
+      const bounds = gallery.current?.getBoundingClientRect();
+      if (!bounds || bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
+
+      event.preventDefault();
+      const direction = event.key === "ArrowRight" ? 1 : -1;
+      setIndex(current => (current + direction + images.length) % images.length);
+    };
+
+    window.addEventListener("keydown", onArrow);
+    return () => window.removeEventListener("keydown", onArrow);
+  }, [images.length, multiple, zoomed]);
+
   if (!images.length) return null;
 
   return (
@@ -23,16 +48,7 @@ export default function ProjectGallery({
       className="project-gallery"
       aria-label={`Imágenes de ${title}`}
       aria-roledescription={multiple ? "carrusel" : undefined}
-      onKeyDown={event => {
-        if (
-          !multiple ||
-          zoomed ||
-          !["ArrowLeft", "ArrowRight"].includes(event.key)
-        )
-          return;
-        event.preventDefault();
-        move(event.key === "ArrowRight" ? 1 : -1);
-      }}
+      ref={gallery}
     >
       <div
         className="project-gallery-stage"
@@ -81,7 +97,7 @@ export default function ProjectGallery({
             onClick={() => move(-1)}
             aria-label="Imagen anterior"
           >
-            Anterior
+            <span aria-hidden="true">←</span>
           </button>
           <div className="project-gallery-position">
             <span aria-live="polite" aria-atomic="true">
@@ -106,7 +122,7 @@ export default function ProjectGallery({
             onClick={() => move(1)}
             aria-label="Imagen siguiente"
           >
-            Siguiente
+            <span aria-hidden="true">→</span>
           </button>
         </div>
       )}

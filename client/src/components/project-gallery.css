@@ -82,3 +82,13 @@
     font-size: 11px;
   }
 }
+
+.project-gallery-controls > button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 24px;
+  line-height: 1;
+}
