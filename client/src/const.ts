@@ -93,7 +93,7 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     image: "https://i.imgur.com/xVTY9ed.gif",
     board: null,
     board2: null,
-    youtube: "https://youtu.be/0lHy31bud8A",
+    youtube: "https://youtu.be/oaTVXGGD-kE",
     link: "/work/hablaConLaBocaLlena",
     slug: "hablaConLaBocaLlena",
      how: {
