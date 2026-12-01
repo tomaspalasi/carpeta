@@ -20,15 +20,22 @@ export default function ProjectGallery({
   const move = (direction: number) =>
     setIndex(current => (current + direction + images.length) % images.length);
   useEffect(() => {
-    if (!multiple || zoomed || inDialog) return;
+    if (!multiple || zoomed) return;
 
-    const onArrow = (event: KeyboardEvent) => {
+    const keyboardTarget = inDialog
+      ? gallery.current?.closest<HTMLElement>("[role='dialog']")
+      : window;
+    if (!keyboardTarget) return;
+
+    const onArrow = (event: Event) => {
+      if (!(event instanceof KeyboardEvent)) return;
       if (
         event.defaultPrevented || event.altKey || event.ctrlKey ||
         event.metaKey || event.shiftKey ||
         (event.key !== "ArrowLeft" && event.key !== "ArrowRight") ||
         (event.target instanceof Element &&
-          event.target.closest("input, textarea, select, [contenteditable], [role='slider'], video, dialog[open], [role='dialog']"))
+          (event.target.closest("input, textarea, select, [contenteditable], [role='slider'], video") ||
+            (!inDialog && event.target.closest("dialog[open], [role='dialog']"))))
       ) return;
 
       const bounds = gallery.current?.getBoundingClientRect();
@@ -39,8 +46,8 @@ export default function ProjectGallery({
       setIndex(current => (current + direction + images.length) % images.length);
     };
 
-    window.addEventListener("keydown", onArrow);
-    return () => window.removeEventListener("keydown", onArrow);
+    keyboardTarget.addEventListener("keydown", onArrow);
+    return () => keyboardTarget.removeEventListener("keydown", onArrow);
   }, [images.length, multiple, zoomed, inDialog]);
 
   if (!images.length) return null;
@@ -51,12 +58,6 @@ export default function ProjectGallery({
       aria-label={`Imágenes de ${title}`}
       aria-roledescription={multiple ? "carrusel" : undefined}
       ref={gallery}
-      onKeyDown={inDialog && multiple ? event => {
-        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-        event.preventDefault();
-        move(event.key === "ArrowRight" ? 1 : -1);
-      } : undefined}
     >
       <div
         className="project-gallery-stage"

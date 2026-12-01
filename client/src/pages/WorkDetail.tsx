@@ -100,6 +100,28 @@ export default function WorkDetail() {
                 <span className="w-1 h-1 bg-gray-400 rounded-full" />
                 <span>{work.category}</span>
               </div>
+              {processSlides.length > 0 && (
+                <Dialog key={work.slug}>
+                  <DialogTrigger className="mt-5 inline-flex min-h-11 items-center rounded-full bg-[#123a91] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0e2e75]">
+                    ¿Cómo lo pensamos?
+                  </DialogTrigger>
+                  <DialogContent
+                    className="max-h-[calc(100dvh-2rem)] min-w-0 overflow-y-auto bg-white p-4 text-neutral-900 sm:max-w-5xl sm:p-6"
+                    showCloseButton={false}
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0 space-y-2">
+                        <DialogTitle>¿Cómo lo pensamos?</DialogTitle>
+                        <DialogDescription>{work.fulltitle}</DialogDescription>
+                      </div>
+                      <DialogClose className="min-h-11 rounded-full border px-4 text-sm">
+                        Cerrar
+                      </DialogClose>
+                    </div>
+                    <ProjectGallery images={processSlides} title={work.fulltitle} inDialog />
+                  </DialogContent>
+                </Dialog>
+              )}
             </div>
 
             <ProjectGallery
@@ -139,28 +161,6 @@ export default function WorkDetail() {
 
             {/* Description */}
             <div className="max-w-full">
-              {processSlides.length > 0 && (
-                <Dialog key={work.slug}>
-                  <DialogTrigger className="mb-6 inline-flex min-h-11 items-center rounded-full bg-[#123a91] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0e2e75]">
-                    ¿Cómo lo pensamos?
-                  </DialogTrigger>
-                  <DialogContent
-                    className="max-h-[calc(100dvh-2rem)] min-w-0 overflow-y-auto bg-white p-4 text-neutral-900 sm:max-w-5xl sm:p-6"
-                    showCloseButton={false}
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0 space-y-2">
-                        <DialogTitle>¿Cómo lo pensamos?</DialogTitle>
-                        <DialogDescription>{work.fulltitle}</DialogDescription>
-                      </div>
-                      <DialogClose className="min-h-11 rounded-full border px-4 text-sm">
-                        Cerrar
-                      </DialogClose>
-                    </div>
-                    <ProjectGallery images={processSlides} title={work.fulltitle} inDialog />
-                  </DialogContent>
-                </Dialog>
-              )}
               <h2 className="text-2xl font-bold mb-4">Acerca del proyecto</h2>
               <p className="text-lg text-gray-700 leading-relaxed mb-8">
                 {work.description}
