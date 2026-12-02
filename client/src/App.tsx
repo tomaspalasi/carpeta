@@ -9,8 +9,10 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import WorkDetail from "./pages/WorkDetail";
-import PruebaMatts from "./pages/prueba-matts";
+import { lazy, Suspense } from "react";
 import { Router as WouterRouter } from "wouter";
+
+const PruebaMatts = lazy(() => import("./pages/prueba-matts"));
 
 function Router() {
   return (
@@ -24,7 +26,7 @@ function Router() {
       <Route path={"/work/:slug"} component={WorkDetail} />
       <Route path={"/404"} component={NotFound} />
       {/* Desactivar esta ruta para ocultar la prueba de Matt’s. */}
-      <Route path="/prueba-matts" component={PruebaMatts} />
+      <Route path="/prueba-matts"><Suspense fallback={<p role="status" className="p-8">Cargando Matt’s…</p>}><PruebaMatts /></Suspense></Route>
       {/* Final fallback route */}
       <Route component={NotFound} />
     </Switch>
