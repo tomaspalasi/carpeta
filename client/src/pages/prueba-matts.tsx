@@ -15,6 +15,7 @@ const motionBySlide: Record<string, string> = {
   lrl72vO: "drop",
   K06PHq3: "drop",
   gCSZ3p7: "pour",
+  tfTycxp: "logo",
 };
 
 const localSlides = new Set(["XxI3Ll0","arsX0KC","egoLNoN","XyOjt9r","1sJKSKl","Tgr4DKy","tfTycxp","zEgCjfC","lrl72vO","K06PHq3","gCSZ3p7"]);
@@ -77,18 +78,6 @@ function ProcessSlide({ slide, index, total }: { slide: string; index: number; t
 }
 
 export default function PruebaMatts() {
-  const [reducedMotion, setReducedMotion] = useState(
-    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-  const [motionOverride, setMotionOverride] = useState(false);
-
-  useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onChange = () => setReducedMotion(query.matches);
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
-  }, []);
-
   useEffect(() => {
     window.scrollTo(0, 0);
     const robots = document.createElement("meta");
@@ -114,7 +103,7 @@ export default function PruebaMatts() {
 
   return (
     <SiteLayout className="detail-workTitles">
-      <div className="text-[#231f17]" data-matts-motion={!reducedMotion || motionOverride ? "on" : "off"} style={{ background }}>
+      <div className="text-[#231f17]" data-matts-motion="on" style={{ background }}>
         <div className="container py-8">
           <Link href="/work" className="text-gray-600 transition-colors hover:text-black">
             Volver a Trabajos
@@ -134,15 +123,6 @@ export default function PruebaMatts() {
             <span>{work.category}</span>
           </div>
           <p className="mt-6 max-w-2xl text-base leading-relaxed sm:text-lg">{work.description}</p>
-          {reducedMotion && slides.length > 0 && (
-            <button
-              type="button"
-              className="mt-5 min-h-11 rounded-full border border-black/35 px-4 text-sm font-semibold"
-              onClick={() => setMotionOverride(value => !value)}
-            >
-              {motionOverride ? "Desactivar animaciones" : "Activar animaciones"}
-            </button>
-          )}
         </section>
 
         {slides.length > 0 && (
