@@ -1,0 +1,78 @@
+.matts-slide {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.matts-slide-art,
+.matts-pour-bottle {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: darken;
+}
+
+.matts-pour-bottle { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .matts-slide-art { opacity: 0; }
+
+  [data-revealed="true"] .matts-slide-art {
+    animation: matts-fade .55s ease-out both;
+  }
+  [data-motion="left"][data-revealed="true"] .matts-slide-art {
+    --matts-from: -32%;
+    animation: matts-slide-in .85s cubic-bezier(.2,.75,.25,1) both;
+  }
+  [data-motion="right"][data-revealed="true"] .matts-slide-art {
+    --matts-from: 32%;
+    animation: matts-slide-in .85s cubic-bezier(.2,.75,.25,1) both;
+  }
+  [data-motion="unroll"][data-revealed="true"] .matts-slide-art {
+    animation: matts-unroll .95s cubic-bezier(.25,.7,.3,1) both;
+  }
+  [data-motion="drop"][data-revealed="true"] .matts-slide-art {
+    animation: matts-drop .85s cubic-bezier(.2,.7,.35,1) both;
+  }
+  [data-motion="pour"][data-revealed="true"] .matts-slide-art {
+    animation: matts-spill 1.15s .48s ease-out both;
+  }
+  [data-revealed="true"] .matts-pour-bottle {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    clip-path: polygon(68% 29%, 65% 17%, 74% 9%, 80% 0, 100% 0, 100% 20%, 92% 27%, 77% 30%, 68% 35%);
+    transform-origin: 69% 25%;
+    animation: matts-tip 1.12s cubic-bezier(.24,.64,.28,1) both;
+  }
+}
+
+@keyframes matts-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes matts-slide-in {
+  from { opacity: 0; transform: translateX(var(--matts-from)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes matts-unroll {
+  from { opacity: 0; clip-path: inset(0 0 88% 0); }
+  25% { opacity: 1; }
+  to { opacity: 1; clip-path: inset(0); }
+}
+@keyframes matts-drop {
+  from { opacity: 0; transform: translateY(-34%) rotate(-5deg); }
+  67% { opacity: 1; transform: translateY(2%) rotate(1deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes matts-tip {
+  from { opacity: 0; transform: translate(5%, -22%) rotate(-28deg); }
+  48%, 68% { opacity: 1; transform: none; }
+  to { opacity: 0; transform: none; }
+}
+@keyframes matts-spill {
+  from { opacity: 1; clip-path: circle(0% at 69% 25%); }
+  to { opacity: 1; clip-path: circle(150% at 69% 25%); }
+}

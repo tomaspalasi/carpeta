@@ -1,12 +1,74 @@
 import SiteLayout from "@/components/SiteLayout";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { PORTFOLIO_WORKS } from "@/const";
 import { coverUrl, getYoutubeId } from "@/lib/workMedia";
 
+import "./prueba-matts.css";
+
+const motionBySlide: Record<string, string> = {
+  XxI3Ll0: "left",
+  arsX0KC: "right",
+  "1sJKSKl": "left",
+  Tgr4DKy: "unroll",
+  zEgCjfC: "unroll",
+  lrl72vO: "drop",
+  K06PHq3: "drop",
+  gCSZ3p7: "pour",
+};
+
 const background = "#f3eb8c";
 const edgeFade =
   "linear-gradient(90deg, transparent, #000 2%, #000 98%, transparent), linear-gradient(transparent, #000 4%, #000 96%, transparent)";
+
+function ProcessSlide({ slide, index, total }: { slide: string; index: number; total: number }) {
+  const figure = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const id = slide.split(/[?#]/)[0].split("/").pop()?.split(".")[0] ?? "";
+  const motion = motionBySlide[id] ?? "fade";
+  const src = coverUrl(slide);
+
+  useEffect(() => {
+    const element = figure.current;
+    if (!element) return;
+    if (!("IntersectionObserver" in window)) {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        setVisible(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.18 });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <figure
+      ref={figure}
+      className="matts-slide m-0 isolate"
+      data-motion={motion}
+      data-revealed={visible && loaded}
+      style={{ background }}
+    >
+      <img
+        src={src}
+        alt={`Proceso creativo de Matt’s, lámina ${index + 1} de ${total}`}
+        className="matts-slide-art"
+        loading="lazy"
+        decoding="async"
+        onLoad={() => setLoaded(true)}
+        style={{ maskImage: edgeFade, maskComposite: "intersect" }}
+      />
+      {motion === "pour" && (
+        <img className="matts-pour-bottle" src={src} alt="" aria-hidden="true" loading="lazy" />
+      )}
+    </figure>
+  );
+}
 
 export default function PruebaMatts() {
   useEffect(() => {
@@ -55,16 +117,7 @@ export default function PruebaMatts() {
             </h2>
             <div className="mt-6 grid gap-3 sm:gap-6">
               {slides.map((slide, index) => (
-                <figure className="m-0 isolate" key={`${index}-${slide}`} style={{ background }}>
-                  <img
-                    src={coverUrl(slide)}
-                    alt={`Proceso creativo de Matt’s, lámina ${index + 1} de ${slides.length}`}
-                    className="block h-auto w-full"
-                    loading="lazy"
-                    decoding="async"
-                    style={{ mixBlendMode: "darken", maskImage: edgeFade, maskComposite: "intersect" }}
-                  />
-                </figure>
+                <ProcessSlide key={`${index}-${slide}`} slide={slide} index={index} total={slides.length} />
               ))}
             </div>
           </section>
