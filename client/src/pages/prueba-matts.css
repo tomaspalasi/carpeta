@@ -1,25 +1,100 @@
-.matts-slide,
-.matts-3d-stage {
+.matts-slide {
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
 }
 
 .matts-slide-art,
-.matts-3d-stage canvas,
-.matts-3d-fallback {
+.matts-pour-bottle {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
+  mix-blend-mode: darken;
 }
 
-.matts-slide-art,
-.matts-3d-fallback { mix-blend-mode: darken; }
-.matts-slide[data-logo="true"] .matts-slide-art { scale: 1.38; }
+.matts-pour-bottle { display: none; }
 
-.matts-3d-stage canvas,
-.matts-3d-fallback {
+.matts-slide[data-motion="logo"] .matts-slide-art {
+  scale: 1.38;
+  transform-origin: center;
+}
+
+[data-matts-motion="on"] .matts-slide[data-observing="true"] .matts-slide-art { opacity: 0; }
+
+[data-matts-motion="on"] [data-revealed="true"] .matts-slide-art {
+  animation: matts-fade 1.05s ease-in-out both !important;
+}
+[data-matts-motion="on"] [data-motion="left"][data-revealed="true"] .matts-slide-art {
+  --matts-from: -24%;
+  animation: matts-slide-in 1.8s cubic-bezier(.33,.1,.25,1) both !important;
+}
+[data-matts-motion="on"] [data-motion="right"][data-revealed="true"] .matts-slide-art {
+  --matts-from: 24%;
+  animation: matts-slide-in 1.8s cubic-bezier(.33,.1,.25,1) both !important;
+}
+[data-matts-motion="on"] [data-motion="unroll"][data-revealed="true"] .matts-slide-art {
+  animation: matts-unroll 1.9s cubic-bezier(.35,.12,.3,1) both !important;
+}
+[data-matts-motion="on"] [data-motion="drop"][data-revealed="true"] .matts-slide-art {
+  animation: matts-drop 1.65s linear both !important;
+}
+[data-matts-motion="on"] [data-motion="pour"][data-revealed="true"] .matts-slide-art {
+  animation: matts-spill 1.9s .82s cubic-bezier(.35,.15,.3,1) both !important;
+}
+[data-matts-motion="on"] [data-revealed="true"] .matts-pour-bottle {
+  display: block;
   position: absolute;
   inset: 0;
+  pointer-events: none;
+  clip-path: polygon(68% 29%, 65% 17%, 74% 9%, 80% 0, 100% 0, 100% 20%, 92% 27%, 77% 30%, 68% 35%);
+  transform-origin: 69% 25%;
+  animation: matts-tip 1.95s cubic-bezier(.35,.2,.32,1) both !important;
+}
+
+@keyframes matts-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes matts-slide-in {
+  from { opacity: 0; transform: translateX(var(--matts-from)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes matts-unroll {
+  from { opacity: 0; clip-path: inset(0 0 88% 0); }
+  25% { opacity: 1; }
+  to { opacity: 1; clip-path: inset(0); }
+}
+@keyframes matts-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-28%) rotate(-3deg);
+    animation-timing-function: cubic-bezier(.45,.04,.8,.5);
+  }
+  27% { opacity: 1; }
+  70% {
+    opacity: 1;
+    transform: translateY(1%) rotate(.45deg);
+    animation-timing-function: ease-out;
+  }
+  to { opacity: 1; transform: none; }
+}
+@keyframes matts-tip {
+  from { opacity: 0; transform: translate(5%, -22%) rotate(-28deg); }
+  53%, 74% { opacity: 1; transform: none; }
+  to { opacity: 0; transform: none; }
+}
+@keyframes matts-spill {
+  from { opacity: 1; clip-path: circle(0% at 69% 25%); }
+  to { opacity: 1; clip-path: circle(150% at 69% 25%); }
+}
+
+/* In reduced-motion mode, reveal automatically without moving the artwork. */
+@media (prefers-reduced-motion: reduce) {
+  [data-matts-motion="on"] .matts-slide[data-motion][data-revealed="true"] .matts-slide-art {
+    animation: matts-fade .8s ease-out both !important;
+  }
+  [data-matts-motion="on"] [data-revealed="true"] .matts-pour-bottle {
+    display: none;
+  }
 }

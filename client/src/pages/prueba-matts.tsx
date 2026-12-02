@@ -1,12 +1,22 @@
 import SiteLayout from "@/components/SiteLayout";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { PORTFOLIO_WORKS } from "@/const";
 import { coverUrl, getYoutubeId } from "@/lib/workMedia";
 
 import "./prueba-matts.css";
-import MattsScene from "./MattsScene";
-import { scenes } from "./matts-scenes";
+
+const motionBySlide: Record<string, string> = {
+  XxI3Ll0: "left",
+  arsX0KC: "right",
+  "1sJKSKl": "left",
+  Tgr4DKy: "unroll",
+  zEgCjfC: "unroll",
+  lrl72vO: "drop",
+  K06PHq3: "drop",
+  gCSZ3p7: "pour",
+  tfTycxp: "logo",
+};
 
 const localSlides = new Set(["XxI3Ll0","arsX0KC","egoLNoN","XyOjt9r","1sJKSKl","Tgr4DKy","tfTycxp","zEgCjfC","lrl72vO","K06PHq3","gCSZ3p7"]);
 
@@ -15,22 +25,54 @@ const edgeFade =
   "linear-gradient(90deg, transparent, #000 2%, #000 98%, transparent), linear-gradient(transparent, #000 4%, #000 96%, transparent)";
 
 function ProcessSlide({ slide, index, total }: { slide: string; index: number; total: number }) {
+  const figure = useRef<HTMLElement>(null);
+  const artwork = useRef<HTMLImageElement>(null);
+  const [observing, setObserving] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const id = slide.split(/[?#]/)[0].split("/").pop()?.split(".")[0] ?? "";
+  const motion = motionBySlide[id] ?? "fade";
   const src = coverUrl(localSlides.has(id) ? `images/matts-proceso/${id}.webp` : slide);
-  const scene = scenes[id];
 
-  if (scene) return <MattsScene spec={scene} fallback={src} />;
+  useEffect(() => {
+    const element = figure.current;
+    if (artwork.current?.complete && artwork.current.naturalWidth > 0) {
+      setLoaded(true);
+    }
+    if (!element || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      // Wait until the animation can actually be seen; reset after leaving the screen.
+      if (!entry.isIntersecting) setVisible(false);
+      else if (entry.intersectionRatio >= 0.25) setVisible(true);
+    }, { threshold: [0, 0.25] });
+    observer.observe(element);
+    setObserving(true);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <figure className="matts-slide m-0 isolate" data-logo={id === "tfTycxp"}>
+    <figure
+      ref={figure}
+      className="matts-slide m-0 isolate"
+      data-motion={motion}
+      data-observing={observing}
+      data-revealed={visible && loaded}
+      style={{ background }}
+    >
       <img
+        ref={artwork}
         src={src}
-        alt={id === "tfTycxp" ? "Hablá con la boca llena" : `Proceso creativo de Matt’s, lámina ${index + 1} de ${total}`}
+        alt={`Proceso creativo de Matt’s, lámina ${index + 1} de ${total}`}
         className="matts-slide-art"
         loading="lazy"
         decoding="async"
+        onLoad={() => setLoaded(true)}
         style={{ maskImage: edgeFade, maskComposite: "intersect" }}
       />
+      {motion === "pour" && (
+        <img className="matts-pour-bottle" src={src} alt="" aria-hidden="true" loading="lazy" />
+      )}
     </figure>
   );
 }
@@ -61,7 +103,7 @@ export default function PruebaMatts() {
 
   return (
     <SiteLayout className="detail-workTitles">
-      <div className="text-[#231f17]" style={{ background }}>
+      <div className="text-[#231f17]" data-matts-motion="on" style={{ background }}>
         <div className="container py-8">
           <Link href="/work" className="text-gray-600 transition-colors hover:text-black">
             Volver a Trabajos
