@@ -20,7 +20,7 @@ const motionBySlide: Record<string, string> = {
 
 const localSlides = new Set(["XxI3Ll0","arsX0KC","egoLNoN","XyOjt9r","1sJKSKl","Tgr4DKy","tfTycxp","zEgCjfC","lrl72vO","K06PHq3","gCSZ3p7"]);
 
-const background = "#f3eb8c";
+const background = "#EDE188";
 const edgeFade =
   "linear-gradient(90deg, transparent, #000 2%, #000 98%, transparent), linear-gradient(transparent, #000 4%, #000 96%, transparent)";
 
