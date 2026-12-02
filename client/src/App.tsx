@@ -9,6 +9,7 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import WorkDetail from "./pages/WorkDetail";
+import PruebaMatts from "./pages/prueba-matts";
 import { Router as WouterRouter } from "wouter";
 
 function Router() {
@@ -22,6 +23,8 @@ function Router() {
       <Route path={"/contact"} component={Contact} />
       <Route path={"/work/:slug"} component={WorkDetail} />
       <Route path={"/404"} component={NotFound} />
+      {/* Desactivar esta ruta para ocultar la prueba de Matt’s. */}
+      <Route path="/prueba-matts" component={PruebaMatts} />
       {/* Final fallback route */}
       <Route component={NotFound} />
     </Switch>
