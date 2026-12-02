@@ -16,24 +16,24 @@
 .matts-pour-bottle { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .matts-slide-art { opacity: 0; }
+  .matts-slide[data-observing="true"] .matts-slide-art { opacity: 0; }
 
   [data-revealed="true"] .matts-slide-art {
     animation: matts-fade .55s ease-out both;
   }
   [data-motion="left"][data-revealed="true"] .matts-slide-art {
     --matts-from: -32%;
-    animation: matts-slide-in .85s cubic-bezier(.2,.75,.25,1) both;
+    animation: matts-slide-in 1.1s cubic-bezier(.2,.75,.25,1) both;
   }
   [data-motion="right"][data-revealed="true"] .matts-slide-art {
     --matts-from: 32%;
-    animation: matts-slide-in .85s cubic-bezier(.2,.75,.25,1) both;
+    animation: matts-slide-in 1.1s cubic-bezier(.2,.75,.25,1) both;
   }
   [data-motion="unroll"][data-revealed="true"] .matts-slide-art {
-    animation: matts-unroll .95s cubic-bezier(.25,.7,.3,1) both;
+    animation: matts-unroll 1.2s cubic-bezier(.25,.7,.3,1) both;
   }
   [data-motion="drop"][data-revealed="true"] .matts-slide-art {
-    animation: matts-drop .85s cubic-bezier(.2,.7,.35,1) both;
+    animation: matts-drop 1.1s cubic-bezier(.2,.7,.35,1) both;
   }
   [data-motion="pour"][data-revealed="true"] .matts-slide-art {
     animation: matts-spill 1.15s .48s ease-out both;

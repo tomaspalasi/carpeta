@@ -23,6 +23,8 @@ const edgeFade =
 
 function ProcessSlide({ slide, index, total }: { slide: string; index: number; total: number }) {
   const figure = useRef<HTMLElement>(null);
+  const artwork = useRef<HTMLImageElement>(null);
+  const [observing, setObserving] = useState(false);
   const [visible, setVisible] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const id = slide.split(/[?#]/)[0].split("/").pop()?.split(".")[0] ?? "";
@@ -31,18 +33,18 @@ function ProcessSlide({ slide, index, total }: { slide: string; index: number; t
 
   useEffect(() => {
     const element = figure.current;
-    if (!element) return;
-    if (!("IntersectionObserver" in window)) {
-      setVisible(true);
-      return;
+    if (artwork.current?.complete && artwork.current.naturalWidth > 0) {
+      setLoaded(true);
     }
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        setVisible(true);
-        observer.disconnect();
-      }
-    }, { threshold: 0.18 });
+    if (!element || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      // Wait until the animation can actually be seen; reset after leaving the screen.
+      if (!entry.isIntersecting) setVisible(false);
+      else if (entry.intersectionRatio >= 0.25) setVisible(true);
+    }, { threshold: [0, 0.25] });
     observer.observe(element);
+    setObserving(true);
     return () => observer.disconnect();
   }, []);
 
@@ -51,10 +53,12 @@ function ProcessSlide({ slide, index, total }: { slide: string; index: number; t
       ref={figure}
       className="matts-slide m-0 isolate"
       data-motion={motion}
+      data-observing={observing}
       data-revealed={visible && loaded}
       style={{ background }}
     >
       <img
+        ref={artwork}
         src={src}
         alt={`Proceso creativo de Matt’s, lámina ${index + 1} de ${total}`}
         className="matts-slide-art"
@@ -130,10 +134,7 @@ export default function PruebaMatts() {
         )}
 
         {videoId && (
-          <section className="mx-auto w-[90%] max-w-6xl pb-16 sm:pb-24" aria-labelledby="matts-film">
-            <h2 id="matts-film" className="mb-6 border-t border-black/25 pt-5 text-sm font-semibold uppercase tracking-widest">
-              El film
-            </h2>
+          <section className="mx-auto w-[90%] max-w-6xl pb-16 sm:pb-24" aria-label="Video de la campaña">
             <iframe
               className="block aspect-video w-full bg-black"
               src={`https://www.youtube.com/embed/${videoId}`}
