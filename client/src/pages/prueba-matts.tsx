@@ -85,6 +85,14 @@ export default function PruebaMatts() {
 
   const slides = (work.how?.slides ?? []).map(slide => slide.trim()).filter(Boolean);
   const videoId = getYoutubeId(work.youtube);
+  // Insert the film after the concept logo, even if other slides are added above it.
+  const logoIndex = slides.findIndex(slide => /(?:^|\/)tfTycxp\.png(?:[?#]|$)/.test(slide));
+  const filmPosition = videoId && logoIndex >= 0 ? logoIndex + 1 : slides.length;
+
+  const renderSlides = (from: number, to: number) =>
+    slides.slice(from, to).map((slide, offset) => (
+      <ProcessSlide key={`${from + offset}-${slide}`} slide={slide} index={from + offset} total={slides.length} />
+    ));
 
   return (
     <SiteLayout className="detail-workTitles">
@@ -116,9 +124,7 @@ export default function PruebaMatts() {
               Cómo lo pensamos
             </h2>
             <div className="mt-6 grid gap-3 sm:gap-6">
-              {slides.map((slide, index) => (
-                <ProcessSlide key={`${index}-${slide}`} slide={slide} index={index} total={slides.length} />
-              ))}
+              {renderSlides(0, filmPosition)}
             </div>
           </section>
         )}
@@ -136,6 +142,12 @@ export default function PruebaMatts() {
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
             />
+          </section>
+        )}
+
+        {filmPosition < slides.length && (
+          <section className="mx-auto grid w-full max-w-6xl gap-3 pb-12 sm:gap-6 sm:pb-20" aria-label="Continuación del proceso creativo">
+            {renderSlides(filmPosition, slides.length)}
           </section>
         )}
       </div>
