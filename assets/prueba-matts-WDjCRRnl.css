@@ -1,0 +1,1 @@
+.matts-slide,.matts-3d-stage{position:relative;aspect-ratio:16 / 9;overflow:hidden}.matts-slide-art,.matts-3d-stage canvas,.matts-3d-fallback{display:block;width:100%;height:100%;object-fit:contain}.matts-slide-art,.matts-3d-fallback{mix-blend-mode:darken}.matts-slide[data-logo=true] .matts-slide-art{scale:1.38}.matts-3d-stage canvas,.matts-3d-fallback{position:absolute;inset:0}
