@@ -17,6 +17,8 @@ const motionBySlide: Record<string, string> = {
   gCSZ3p7: "pour",
 };
 
+const localSlides = new Set(["XxI3Ll0","arsX0KC","egoLNoN","XyOjt9r","1sJKSKl","Tgr4DKy","tfTycxp","zEgCjfC","lrl72vO","K06PHq3","gCSZ3p7"]);
+
 const background = "#f3eb8c";
 const edgeFade =
   "linear-gradient(90deg, transparent, #000 2%, #000 98%, transparent), linear-gradient(transparent, #000 4%, #000 96%, transparent)";
@@ -29,7 +31,7 @@ function ProcessSlide({ slide, index, total }: { slide: string; index: number; t
   const [loaded, setLoaded] = useState(false);
   const id = slide.split(/[?#]/)[0].split("/").pop()?.split(".")[0] ?? "";
   const motion = motionBySlide[id] ?? "fade";
-  const src = coverUrl(slide);
+  const src = coverUrl(localSlides.has(id) ? `images/matts-proceso/${id}.webp` : slide);
 
   useEffect(() => {
     const element = figure.current;
@@ -75,6 +77,18 @@ function ProcessSlide({ slide, index, total }: { slide: string; index: number; t
 }
 
 export default function PruebaMatts() {
+  const [reducedMotion, setReducedMotion] = useState(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+  const [motionOverride, setMotionOverride] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = () => setReducedMotion(query.matches);
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
+
   useEffect(() => {
     window.scrollTo(0, 0);
     const robots = document.createElement("meta");
@@ -100,7 +114,7 @@ export default function PruebaMatts() {
 
   return (
     <SiteLayout className="detail-workTitles">
-      <div className="text-[#231f17]" style={{ background }}>
+      <div className="text-[#231f17]" data-matts-motion={!reducedMotion || motionOverride ? "on" : "off"} style={{ background }}>
         <div className="container py-8">
           <Link href="/work" className="text-gray-600 transition-colors hover:text-black">
             Volver a Trabajos
@@ -120,14 +134,20 @@ export default function PruebaMatts() {
             <span>{work.category}</span>
           </div>
           <p className="mt-6 max-w-2xl text-base leading-relaxed sm:text-lg">{work.description}</p>
+          {reducedMotion && slides.length > 0 && (
+            <button
+              type="button"
+              className="mt-5 min-h-11 rounded-full border border-black/35 px-4 text-sm font-semibold"
+              onClick={() => setMotionOverride(value => !value)}
+            >
+              {motionOverride ? "Desactivar animaciones" : "Activar animaciones"}
+            </button>
+          )}
         </section>
 
         {slides.length > 0 && (
-          <section className="mx-auto w-full max-w-6xl pb-12 sm:pb-20" aria-labelledby="matts-process">
-            <h2 id="matts-process" className="mx-auto w-[90%] border-t border-black/25 pt-5 text-sm font-semibold uppercase tracking-widest">
-              Cómo lo pensamos
-            </h2>
-            <div className="mt-6 grid gap-3 sm:gap-6">
+          <section className="mx-auto w-full max-w-6xl pb-12 sm:pb-20" aria-label="Proceso creativo de Matt’s">
+            <div className="grid gap-3 sm:gap-6">
               {renderSlides(0, filmPosition)}
             </div>
           </section>
