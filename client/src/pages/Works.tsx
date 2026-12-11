@@ -1,5 +1,5 @@
 import { coverUrl } from "@/lib/workMedia";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { Link } from "wouter";
 import {
   WORK_SECTIONS,
@@ -7,54 +7,6 @@ import {
   type WorkSection,
 } from "@/lib/workSections";
 import SiteLayout from "@/components/SiteLayout";
-// A lightweight poster is visible first. Only visible covers download and play video.
-function CoverMotion({ src }: { src: string }) {
-  const host = useRef<HTMLSpanElement>(null);
-  const video = useRef<HTMLVideoElement>(null);
-  const [active, setActive] = useState(false);
-  const [playing, setPlaying] = useState(false);
-
-  useEffect(() => {
-    if (!host.current || !("IntersectionObserver" in window)) return;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let inView = false;
-    const update = () => setActive(inView && !motion.matches);
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      update();
-    }, { threshold: 0.01 });
-    observer.observe(host.current);
-    motion.addEventListener("change", update);
-    return () => {
-      observer.disconnect();
-      motion.removeEventListener("change", update);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (active) video.current?.play().catch(() => {});
-    else video.current?.pause();
-  }, [active]);
-
-  return (
-    <span className="cover-motion" ref={host} aria-hidden="true">
-      {(active || playing) && (
-        <video
-          ref={video}
-          src={src}
-          preload="none"
-          muted
-          playsInline
-          loop
-          className={active && playing ? "is-playing" : undefined}
-          onPlaying={() => setPlaying(true)}
-          onError={() => setPlaying(false)}
-        />
-      )}
-    </span>
-  );
-}
-
 const filters = ["Todos", "Diseño", "Redacción", "Acción"];
 function Works({ section = "work" }: { section?: WorkSection }) {
   const config = WORK_SECTIONS[section];
@@ -115,7 +67,7 @@ function Works({ section = "work" }: { section?: WorkSection }) {
               <span>{work.year}</span>
             </div>
             <div className={
-              work.coverVideo || /\.gif(?:[?#]|$)/i.test(work.image)
+              work.coverAnimation || /\.gif(?:[?#]|$)/i.test(work.image)
                 ? "poster-image poster-image-animated"
                 : "poster-image"
             }>
@@ -126,18 +78,22 @@ function Works({ section = "work" }: { section?: WorkSection }) {
                   <small>Vista previa no disponible · Ver proyecto</small>
                 </div>
               ) : (
-                <img
-                  src={coverUrl(work.image)}
-                  alt={work.title}
-                  loading={index < 2 ? "eager" : "lazy"}
-                  decoding="async"
-                  fetchPriority={index === 0 ? "high" : undefined}
-                  onError={() =>
-                    setFailedImages(previous => new Set(previous).add(work.id))
-                  }
-                />
+                <picture>
+                  {work.coverAnimation && (
+                    <source type="image/webp" srcSet={coverUrl(work.coverAnimation.webp)} />
+                  )}
+                  <img
+                    src={coverUrl(work.coverAnimation?.gif ?? work.image)}
+                    alt={work.title}
+                    loading={index === 0 ? "eager" : "lazy"}
+                    decoding="async"
+                    fetchPriority={index === 0 ? "high" : undefined}
+                    onError={() =>
+                      setFailedImages(previous => new Set(previous).add(work.id))
+                    }
+                  />
+                </picture>
               )}
-              {work.coverVideo && <CoverMotion src={coverUrl(work.coverVideo)} />}
             </div>
             <div className="poster-caption">
               <h2>{work.fulltitle}</h2>

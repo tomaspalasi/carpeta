@@ -492,21 +492,13 @@ body {
   transition: transform 0.5s;
 }
 .poster-image-animated { background: #fff; }
-.poster-image-animated img,
-.poster-image-animated video { object-fit: cover; }
-.cover-motion,
-.cover-motion video {
+.poster-image picture {
   display: block;
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
-  pointer-events: none;
 }
-.cover-motion video { opacity: 0; transition: transform 0.5s; }
-.cover-motion video.is-playing { opacity: 1; }
-.work-poster:hover img,
-.work-poster:hover .cover-motion video {
+.poster-image-animated img { object-fit: cover; }
+.work-poster:hover img {
   transform: scale(1.035);
 }
 .poster-caption {

@@ -9,7 +9,7 @@ type PortfolioWork = {
   description: string;
   subDescription?: string;
   image: string;
-  coverVideo?: string;
+  coverAnimation?: { gif: string; webp: string };
   link: string;
   slug: string;
   how?: { slides: string[] };
@@ -31,7 +31,7 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     category: "Ganador 1° Finalista Festival El Ojo de Iberoamérica 2026 Categoría Estudiantes",
     description: "En Algún Lugar de Iberoamérica es una idea desarrollada para celebrar los 30 años del Festival El Ojo de Iberoamérica, que busca reconocer los espacios cotidianos donde nacen las grandes ideas. La propuesta parte de una observación: celebramos las ideas cuando reciben un premio, pero pocas veces conocemos el lugar donde surgieron. A partir de esto, convocamos a creativos ganadores del festival para que compartieran fotografías y testimonios de los espacios donde se les ocurrieron sus ideas premiadas. Con este material, desarrollamos una serie de piezas gráficas que retratan esos escenarios, desde una oficina o una cama hasta una ducha o un inodoro. El proyecto busca demostrar que la creatividad puede surgir en cualquier lugar, incluso en los más inesperados, e inspirar a las nuevas generaciones de creativos.",
     image: "images/optimized/9yxOWqq.webp",
-    coverVideo: "images/optimized/9yxOWqq.mp4",
+    coverAnimation: { gif: "images/optimized/9yxOWqq.gif", webp: "images/optimized/9yxOWqq.animated.webp" },
     board: "images/optimized/YzAVVwM-board.webp",
     board2: "images/optimized/bRVoaRT-board.webp",
     board3: "images/optimized/9FoOcH6-board.webp",
@@ -47,7 +47,7 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     category: "Acción / Creatividad",
     description: "Recapacitar es un proyecto presentado en los Premios Obrar Estudiantes 2026, que busca visibilizar y generar conciencia sobre la naturalización de la violencia verbal en redes sociales. La propuesta parte de una realidad: entre 2023 y 2025 se registraron 27,5 millones de insultos en X Argentina, según datos de Ad Hoc. En un contexto donde medimos cada aspecto de nuestra actividad digital, pocas veces reflexionamos sobre el impacto que nuestras palabras tienen en los demás. A partir de esta observación, se propuso desarrollar junto a Ad Hoc una herramienta capaz de analizar los insultos publicados por cada usuario y revelar su propio nivel de crueldad. Inspirado en los formatos de resumen anual que utilizamos para celebrar nuestros logros y preferencias, el proyecto transforma esas métricas en una experiencia de reflexión y autocrítica. El objetivo es hacer visible aquello que solemos ignorar: el odio que generamos y compartimos en el entorno digital.",
     image: "images/optimized/2VLvxxL.webp",
-    coverVideo: "images/optimized/2VLvxxL.mp4",
+    coverAnimation: { gif: "images/optimized/2VLvxxL.gif", webp: "images/optimized/2VLvxxL.animated.webp" },
     board: "images/optimized/SHXbWGp-board.webp",
     board2: null,
     youtube: "https://www.youtube.com/watch?v=q-WYVyLqIHI",
@@ -63,7 +63,7 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     category: "Film / Creatividad",
     description: "The Unexpected Expert es un film desarrollado para IKEA que, a través del humor y lo absurdo, cuenta la historia de Jack, un monstruo que dedicó toda su vida a esconderse debajo de las camas. Tras ser trasladado a Japón, descubre que gran parte de la población duerme sobre futones en el piso, dejándolo sin trabajo y poniendo en crisis todo lo que sabía hacer. Después de años estudiando cada tipo de cama, diseño, rincón y tornillo, Jack se encuentra en el peor escenario posible. Sin embargo, lo que parecía el final de su carrera termina convirtiéndose en una nueva oportunidad: trabajar en IKEA. A partir de esta historia, buscamos conectar el universo de los monstruos con el de la marca, demostrando que incluso el conocimiento más inesperado puede convertirte en un verdadero experto en camas.",
     image: "images/optimized/E9Ownkg.webp",
-    coverVideo: "images/optimized/E9Ownkg.mp4",
+    coverAnimation: { gif: "images/optimized/E9Ownkg.gif", webp: "images/optimized/E9Ownkg.animated.webp" },
     board: "images/optimized/fZek7bY-board.webp",
     board2: "images/optimized/Z8fWKd5-board.webp",
     board3: "images/optimized/gG3gBng-board.webp",
@@ -81,7 +81,7 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     category: "Film / Creatividad",
     description: "Vos Decidís es una campaña desarrollada para IKEA que celebra la manera en que la Generación Z rompe con las convenciones del hogar y redefine el uso de los muebles. La propuesta parte de una observación: las nuevas generaciones no adaptan su vida a los espacios, sino que adaptan los espacios a su forma de vivir. A través de situaciones cotidianas, como mesadas que funcionan como sillas o sillas convertidas en percheros, buscamos demostrar que los muebles no tienen un único uso y que, en casa, las reglas las ponés vos.",    
     image: "images/optimized/RApjvEt.webp",
-    coverVideo: "images/optimized/RApjvEt.mp4",
+    coverAnimation: { gif: "images/optimized/RApjvEt.gif", webp: "images/optimized/RApjvEt.animated.webp" },
     youtube: "https://youtu.be/I2B73bYcQI4",
     youtube1: "https://youtu.be/VzSsFx99vpk",
     link: "/work/vosdecidis",
@@ -96,7 +96,7 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     category: "Film / Creatividad",
     description: "Desarrollamos un film para Matts, la marca de Migue Granados, partiendo de una observación cotidiana: en redes sociales, muchas personas opinan sobre productos sin siquiera haberlos probado. La propuesta busca derribar estos prejuicios resignificando una de las reglas de buena educación que nos enseñaron desde chicos: no hablar con la boca llena. A través del humor y la contradicción, invitamos a las personas a romper esta regla y a opinar desde la experiencia, porque antes de hablar, hay que probar.",
     image: "images/optimized/xVTY9ed.webp",
-    coverVideo: "images/optimized/xVTY9ed.mp4",
+    coverAnimation: { gif: "images/optimized/xVTY9ed.gif", webp: "images/optimized/xVTY9ed.animated.webp" },
     board: null,
     board2: null,
     youtube: "https://youtu.be/oaTVXGGD-kE",
@@ -126,7 +126,7 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     category: "Film / Creatividad",
     description: "Desarrollamos un film para Red Bull con motivo de Halloween, utilizando el concepto “Cuidado con los monstruos” como punto de partida. La propuesta consiste en un cortometraje que combina elementos del terror con situaciones humorísticas, jugando con el suspenso, la sorpresa y una clara alusión a su principal competidor, Monster Energy. Buscamos aprovechar el contexto de Halloween para transformar el miedo a los monstruos en una provocación publicitaria.",
     image: "images/optimized/JEjnnO8.webp",
-    coverVideo: "images/optimized/JEjnnO8.mp4",
+    coverAnimation: { gif: "images/optimized/JEjnnO8.gif", webp: "images/optimized/JEjnnO8.animated.webp" },
     board: null,
     board2: null,
     youtube: "https://youtu.be/vNSAPNjPytE",
@@ -143,7 +143,7 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     category: "Film / Creatividad",
     description: "Como en casa, estés donde estés es un film desarrollado para Airbnb que, a través del humor, busca transmitir la comodidad y familiaridad de sentirse en casa, incluso cuando estamos de viaje. La propuesta parte de una situación cotidiana con la que todos podemos identificarnos: ir al baño y sentir que no hay lugar más cómodo que el de nuestra propia casa. A partir de esta observación, el film juega con el contraste entre estar en un lugar desconocido y disfrutar de la confianza y privacidad del hogar. De manera simple y humorística, buscamos destacar uno de los principales atributos de Airbnb: la posibilidad de sentirte como en casa, estés donde estés.",
     image: "images/optimized/gLlhdO4.webp",
-    coverVideo: "images/optimized/gLlhdO4.mp4",
+    coverAnimation: { gif: "images/optimized/gLlhdO4.gif", webp: "images/optimized/gLlhdO4.animated.webp" },
     board: null,
     youtube: "https://youtu.be/keiEOvHIwYw",
     link: "/work/airbnb",
@@ -158,7 +158,7 @@ export const PORTFOLIO_WORKS: PortfolioWork[] = [
     category: "Diseño / Acción / Creatividad",
     description: "La consigna fue diseñar una activación y un nuevo producto para Quilmes en el marco de los premios Martín Fierro. Para salir del clásico patrocinio de marca y generar un impacto real en la cultura popular, creamos el “Botellón Quilmes 0.0”, un premio especial entregado a la categoría de Mejor Labor de Conducción. La idea nació de reinterpretar el festejo con champagne de la Fórmula 1, pero cruzándolo con un insight bien argentino: un juego de palabras entre la conducción televisiva y la conducción al volante. De este doble sentido nació el trofeo ideal: una cerveza sin alcohol para el mejor “conductor”. Así, a través del humor popular, logramos instalar el producto y promover el consumo responsable en el evento más visto del país.",
     image: "images/optimized/SuZfBMv.webp",
-    coverVideo: "images/optimized/SuZfBMv.mp4",
+    coverAnimation: { gif: "images/optimized/SuZfBMv.gif", webp: "images/optimized/SuZfBMv.animated.webp" },
     board: "images/optimized/P4ryydx-board.webp",
     youtube:"https://youtu.be/j5tsiHB84Fg",
     link: "/work/quilmes-botellon-0-0",
