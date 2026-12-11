@@ -138,7 +138,7 @@ export default function WorkDetail() {
                   ([a], [b]) =>
                     Number(a.slice(5) || 1) - Number(b.slice(5) || 1)
                 )
-                .map(([, value]) => value as string)}
+                .map(([, value]) => coverUrl(value as string))}
             />
 
             {videos.map((id, index) => (
@@ -183,6 +183,8 @@ export default function WorkDetail() {
                   <div className="relative overflow-hidden rounded-lg aspect-[3/2] bg-gray-100">
                     <img
                       src={coverUrl(prevWork.image)}
+                      loading="lazy"
+                      decoding="async"
                       alt={prevWork.fulltitle}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
@@ -202,6 +204,8 @@ export default function WorkDetail() {
                   <div className="relative overflow-hidden rounded-lg aspect-[3/2] bg-gray-100">
                     <img
                       src={coverUrl(nextWork.image)}
+                      loading="lazy"
+                      decoding="async"
                       alt={nextWork.fulltitle}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />

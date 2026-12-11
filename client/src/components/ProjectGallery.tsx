@@ -87,6 +87,7 @@ export default function ProjectGallery({
         {inDialog ? (
           <img
             src={images[index]}
+            decoding="async"
             alt={`${title} — imagen ${index + 1} de ${images.length}`}
             className="project-gallery-image !h-auto !max-h-[64dvh] !cursor-default"
           />
@@ -101,6 +102,7 @@ export default function ProjectGallery({
           >
             <img
               src={images[index]}
+              decoding="async"
               alt={`${title} — imagen ${index + 1} de ${images.length}`}
               className="project-gallery-image"
             />
